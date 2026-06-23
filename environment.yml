@@ -1,0 +1,46 @@
+# Conda environment for the GNN evo-devo truss project.
+#
+# Create:   conda env create -f environment.yml
+# Activate: conda activate gnn
+# Update:   conda env update -f environment.yml --prune
+# Remove:   conda env remove -n gnn
+#
+# Defaults to a CPU-only PyTorch build (works everywhere). For GPU, see the
+# commented `--extra-index-url` block at the bottom of the pip section.
+
+name: gnn
+
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+
+  # Scientific stack
+  - numpy
+  - matplotlib
+  - imageio
+
+  - pip:
+      # CPU build of PyTorch (works on any machine). To switch to CUDA,
+      # comment the next line and uncomment the matching CUDA block below.
+      #- --extra-index-url https://download.pytorch.org/whl/cpu
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch
+
+      # PyTorch Geometric core. The optional companions (torch-scatter,
+      # torch-sparse, torch-cluster) are only needed for a handful of ops
+      # this project doesn't use, so they're left out for a clean install.
+      - torch-geometric
+
+      # --- CUDA 12.1 build (uncomment + comment the CPU line above) ---
+      # - --extra-index-url https://download.pytorch.org/whl/cu121
+      # - torch
+      # - torch-geometric
+
+      # --- CUDA 11.8 build ---
+      # - --extra-index-url https://download.pytorch.org/whl/cu118
+      # - torch
+      # - torch-geometric
